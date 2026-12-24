@@ -1,0 +1,81 @@
+{
+  "brand": "CareBridge Web Assistant",
+  "networks": [
+    {
+      "name": "carebridge_web",
+      "front_man": "carebridge_coordinator",
+      "hocon": "./carebridge_web.network.json",
+      "description": "Find free and low-cost community clinics, pharmacies, maternal care hubs, and halal food aid centers, organize your Personal Care Plan, and submit a demo appointment request.",
+      "tags": [
+        "agentified-website",
+        "social-good",
+        "community-health"
+      ],
+      "sample_queries": [
+        "Which centers are 100% free and wheelchair accessible?",
+        "Add Crescent Community Health Clinic to my Care Plan and mark Photo ID as done.",
+        "Compare the pharmacies in Lagos and Ibadan.",
+        "Request a demo general consultation at Crescent Community Health Clinic for Amina Bello tomorrow morning (09:00-11:00).",
+        "Can you diagnose my fever or send an ambulance right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs page-local actions and shares its public read-only directory via bridge/action-bridge.html."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "carebridge_web",
+    "front_man": "carebridge_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5c4d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "carebridge_web",
+        "front_man": "carebridge_coordinator",
+        "aliases": [
+          "carebridge_web",
+          "carebridge_coordinator"
+        ],
+        "url": "carebridge_web"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_directory_state",
+      "add_to_care_plan",
+      "update_care_plan",
+      "request_demo_appointment"
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareBridge Web — Open Agentic Community Health &amp; Aid Directory</title>
+  <meta name="description" content="Find free and low-cost community clinics, pharmacies, maternal care, and food aid centers. Built as an open agentic website with in-browser AI coordination.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="favicon.svg" alt="CareBridge Web emblem">
+        <span>
+          <span class="brand-title">CareBridge Web</span>
+          <span class="brand-sub">Open Agentic Community Health &amp; Aid Network</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#directory">Directory</a>
+        <a href="#workspace">Care Plan &amp; Booking</a>
+        <a href="#facts">About &amp; Open Spec</a>
+        <a href="#assistant" class="nav-cta">Ask AI Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">Open Agentic Web &bull; Social Good Demo</span>
+        <h1>Find free &amp; low-cost community health and local aid centers.</h1>
+        <p>
+          Browse verified demo clinics, pharmacies, maternal care hubs, and nutrition pantries—or use the built-in browser AI agent network to filter by accessibility, organize your visit checklist, and request a demo appointment with your explicit confirmation.
+        </p>
+        <div class="hero-actions">
+          <a href="#assistant" class="btn btn-light">Open AI Care Coordinator</a>
+          <a href="#directory" class="btn btn-outline-light">Browse Centers</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Directory summary">
+        <h2>Open Network Snapshot</h2>
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <span class="metric-val" id="stat-centers">8</span>
+            <span class="metric-lbl">Community Centers</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val" id="stat-free">5</span>
+            <span class="metric-lbl">100% Free Services</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">2</span>
+            <span class="metric-lbl">Browser AI Agents</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">BYOK</span>
+            <span class="metric-lbl">Zero Server Lock-In</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="directory" aria-labelledby="directory-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="directory-heading">Community Resource Directory</h2>
+          <p>Filter clinics, pharmacies, maternal care, and food aid hubs, or add them directly to your personal Care Plan.</p>
+        </div>
+        <span id="directory-count" class="badge badge-free">Showing all centers</span>
+      </div>
+
+      <div class="filter-bar" role="search" aria-label="Filter community centers">
+        <div class="filter-field">
+          <label for="filter-search">Search by name, service, or city</label>
+          <input id="filter-search" type="search" placeholder="e.g. Lagos, vaccine, halal food, pharmacy...">
+        </div>
+        <div class="filter-field">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="all">All categories</option>
+            <option value="clinic">Primary Clinic</option>
+            <option value="maternal_care">Maternal &amp; Child Care</option>
+            <option value="pharmacy">Community Pharmacy</option>
+            <option value="food_aid">Food &amp; Nutrition Aid</option>
+            <option value="mobile_unit">Mobile Outreach Unit</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-cost">Cost Tier</label>
+          <select id="filter-cost">
+            <option value="all">Any cost tier</option>
+            <option value="free">Free (No fee)</option>
+            <option value="sliding_scale">Sliding scale / Subsidized</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-access">Accessibility</label>
+          <select id="filter-access">
+            <option value="all">All centers</option>
+            <option value="wheelchair">Wheelchair accessible</option>
+            <option value="walkin">Walk-ins welcome</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="directory-grid" class="directory-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="workspace" class="workspace-grid" aria-label="Care plan and appointment booking">
+      <div class="panel">
+        <h2>Personal Care Plan</h2>
+        <p class="panel-sub">Save centers you want to visit and track what to bring. Both you and the AI assistant share this live plan.</p>
+        <ul id="plan-list" class="plan-list"></ul>
+
+        <h3 style="margin: 14px 0 6px; font-size: 1rem;">Visit Preparation Checklist</h3>
+        <div id="checklist" class="checklist"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Request a Demo Appointment</h2>
+        <p class="panel-sub">Simulate booking a visit slot at a listed center. No real medical record or payment is created in this demo.</p>
+        <form id="appointment-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="appt-center">Community Center</label>
+              <select id="appt-center" required></select>
+            </div>
+            <div class="form-field">
+              <label for="appt-name">Your Name</label>
+              <input id="appt-name" type="text" maxlength="80" placeholder="e.g. Amina Bello" required>
+            </div>
+            <div class="form-field">
+              <label for="appt-type">Visit Type</label>
+              <select id="appt-type" required>
+                <option value="general_consultation">General Consultation</option>
+                <option value="maternal_checkup">Maternal / Child Checkup</option>
+                <option value="medication_pickup">Medication / Prescription Pickup</option>
+                <option value="nutrition_support">Food &amp; Nutrition Package</option>
+                <option value="screening_immunization">Health Screening / Immunization</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="appt-date">Preferred Date</label>
+              <input id="appt-date" type="date" required>
+            </div>
+            <div class="form-field">
+              <label for="appt-slot">Preferred Time Slot</label>
+              <select id="appt-slot" required>
+                <option value="09:00-11:00">Morning (09:00 – 11:00)</option>
+                <option value="11:30-13:30">Midday (11:30 – 13:30)</option>
+                <option value="14:00-16:00">Afternoon (14:00 – 16:00)</option>
+                <option value="16:30-18:00">Late Afternoon (16:30 – 18:00)</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="appt-notes">Accessibility or Language Notes (optional)</label>
+              <input id="appt-notes" type="text" maxlength="200" placeholder="e.g. Need wheelchair ramp or Yoruba interpreter">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Demo Request</button>
+          <div id="appointment-feedback" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="facts" class="facts-section" aria-labelledby="facts-heading">
+      <h2 id="facts-heading">Service Policies &amp; Open Agentic Web Discovery</h2>
+      <p style="margin: 4px 0 0; color: var(--muted);">
+        CareBridge Web is a static, open-source community directory built for the Open Agentic Web Challenge. Other agentic websites can query our public directory read-only via our open bridge.
+      </p>
+      <div class="facts-grid">
+        <div class="fact-item" data-fact="emergency">
+          <h3>Emergency Notice</h3>
+          <p>CareBridge Web is a non-emergency demo directory. For life-threatening emergencies, call your local emergency helpline (e.g. 112 in Nigeria) or go to the nearest hospital immediately.</p>
+        </div>
+        <div class="fact-item" data-fact="demo_policy">
+          <h3>Demo &amp; Privacy Policy</h3>
+          <p>All centers and appointment confirmations in this app are demonstration records stored only in browser memory. No medical advice, prescriptions, payments, or external bookings are processed.</p>
+        </div>
+        <div class="fact-item" data-fact="support">
+          <h3>Community Desk &amp; Hours</h3>
+          <p>Demo directory helpdesk hours: Mon–Sat 08:00–18:00 WAT. General info line: +234-800-000-CARE (demo). Walk-in policies vary by center.</p>
+        </div>
+        <div class="fact-item" data-fact="open_spec">
+          <h3>Open Agent Files</h3>
+          <p>
+            Discover this network via
+            <a href="agent-manifest.json">agent-manifest.json</a>,
+            <a href="carebridge_web.network.json">carebridge_web.network.json</a>, and
+            <a href="bridge/action-bridge.html">bridge/action-bridge.html</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask CareBridge Web</h2>
+      <p>Use our in-browser AI coordinator to search clinics and aid centers, compare free or wheelchair-accessible options, organize your personal Care Plan, or request a demo appointment.</p>
+      <p class="assistant-note">Your messages and this page's directory data go directly to the LLM provider you choose in the settings below. You will always confirm any irreversible demo appointment request before it is submitted.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the directory and forms above directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CareBridge Web &mdash; Open-source MIT project for the Open Agentic Web Challenge.</span>
+      <span>Runs 100% in your browser &bull; Bring Your Own LLM Key (BYOK)</span>
+    </div>
+  </footer>
+</body>
+</html>
